@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        video {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            border-radius: 0; /* بلا نصف قطر */
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<video id="video" controls></video>
+
+<script>
+    var video = document.getElementById('video');
+    var videoSrc = 'https://autumn-shape-b04a.soft-disk-1347.workers.dev/?url=https%3A%2F%2Fstream.supertv.gg%3A3002%2Fsupertv%2Fsport%2Fstv2%2Fch2%2Fch2_1080.m3u8';
+
+    if (Hls.isSupported()) {
+        var hls = new Hls();
+        hls.loadSource(videoSrc);
+        hls.attachMedia(video);
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = videoSrc;
+    }
+</script>
+
+</body>
+</html>
